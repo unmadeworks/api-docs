@@ -3265,6 +3265,9 @@ propagates up to this order's associated Ecommerce order to allow the Ecommerce 
 This endpoint can be used to retrieve a paginated list of the individual jobs associated with a given manufacturing 
 order.
 
+Each job in `results` has the same fields as the [Retrieve Job](#/group-factory-api/resource-factory.unmade.com-v2-orders-order_id-jobs-job_id-5af593f5)
+response, so there is no need to retrieve each job separately.
+
 + Parameters
     + order_id (string) - ID of the Order in the form of a uuid
     + page (optional, number) - Page number
@@ -3281,7 +3284,7 @@ order.
 
           {
             "count": 99,
-            "next": "https://partner.embed.unmade.com/v2/orders/a882ac66-9374-4910-8c93-9ea45a470bd4/jobs?page=2",
+            "next": "https://factory.unmade.com/v2/orders/a882ac66-9374-4910-8c93-9ea45a470bd4/jobs/?page=2",
             "previous": null,
             "results": [
               {
@@ -3295,24 +3298,22 @@ order.
                 "quantity": 1,
                 "arrive_by_date": "2024-08-19",
                 "ex_factory_date": "2024-08-05",
+                "state": "new",
                 "manufacturing_order": "https://factory.unmade.com/v2/orders/a882ac66-9374-4910-8c93-9ea45a470bd4/",
-                "manufacturing_files_zip": "https://factory.unmade.com/v2/jobs/e3dc59c3-d4ed-42bc-8d73-23dd0e5c4301/manufacturing_files_zip/",
-                "ticket": "https://factory.unmade.com/v22/jobs/e3dc59c3-d4ed-42bc-8d73-23dd0e5c4301/ticket_pdf/",
-                "ecommerce_metadata": {
-                  "name": "Basketball Technical Tee",
-                  "code": "TT5251XX"
-                },
-                "ecommerce_origin": "partner.embed",
-                "source_design_url": "https://partner.embed.unmade.com/v2/designs/4471f21d-659e-4b0f-b24d-7d839e857259/",
-                "order_item_design_url": https://partner.embed.unmade.com/v2/designs/65338424-9438-4abf-ad97-d8445d36c7f6/"
+                "manufacturing_files_zip": "https://factory.unmade.com/v2/orders/a882ac66-9374-4910-8c93-9ea45a470bd4/jobs/3db51d03-eae6-4bc0-9f04-e7c25121bd48/manufacture_files_zip/",
+                "ticket": "https://factory.unmade.com/v2/orders/a882ac66-9374-4910-8c93-9ea45a470bd4/jobs/3db51d03-eae6-4bc0-9f04-e7c25121bd48/ticket_pdf/",
                 "shipping_information": {
                   "hs_code": "XYZ.1234.QWERTY",
                   "composition": "100% Cotton",
-                  "description": "Sublimated technical tee short sleeves 2 buttons"
+                  "description": "Sublimated technical tee short sleeves 2 buttons",
                   "price": {
-                    "value": 18.00,
+                    "value": 18.0,
                     "currency": "USD"
                   }
+                },
+                "ecommerce_metadata": {
+                  "name": "Basketball Technical Tee",
+                  "code": "TT5251XX"
                 },
                 "factory": {
                   "name": "Factory A",
@@ -3323,28 +3324,31 @@ order.
                     "name": "colourway-BKH",
                     "display_name": "Black Heather",
                     "type": "NB_colourway",
-                    "reference": "BKH"
+                    "reference": "BKH",
+                    "quantity": 1
                   }
                 ],
                 "partner_data": {
-                  "internal_ref": "15572690633029"
+                  "internal_ref": "15572690633029",
+                  "UNMADE_SOURCE_DESIGN_ID": "4471f21d-659e-4b0f-b24d-7d839e857259",
+                  "UNMADE_ORDER_ITEM_DESIGN_ID": "65338424-9438-4abf-ad97-d8445d36c7f6"
                 },
                 "previews": [
                   {
-                    "preview": "https://cdn.unmade.com/E3DC59C3_AB4030F7.png",
-                    "name": "Front"
+                    "name": "Front",
+                    "preview": "https://cdn.unmade.com/E3DC59C3_AB4030F7.png"
                   },
                   {
-                    "preview": "https://cdn.unmade.com/E3DC59C3_MQOCYBE6.png",
-                    "name": "Left"
+                    "name": "Left",
+                    "preview": "https://cdn.unmade.com/E3DC59C3_MQOCYBE6.png"
                   },
                   {
-                    "preview": "https://cdn.unmade.com/E3DC59C3_8NVBFEUD.png",
-                    "name": "Back"
+                    "name": "Back",
+                    "preview": "https://cdn.unmade.com/E3DC59C3_8NVBFEUD.png"
                   },
                   {
-                    "preview": "https://cdn.unmade.com/E3DC59C3_NFVDTF54.png",
-                    "name": "Right"
+                    "name": "Right",
+                    "preview": "https://cdn.unmade.com/E3DC59C3_NFVDTF54.png"
                   }
                 ],
                 "personalisation": [
@@ -3354,20 +3358,58 @@ order.
                       "display_name": "Front Chest"
                     },
                     "option_name": "Custom Text",
-                    "manufacturing_method": "Embroidery",
+                    "manufacturing_method": "embroidery",
                     "text": "SMITH",
                     "font": "arial2023",
-                    "asset": "https://example.com/asset.svg",
-                    "origin_roster_field_key": null
-                    "rotation": "0",
+                    "colours": [
+                      "Cranberry"
+                    ],
+                    "colours_used": [
+                      {
+                        "display_name": "Cranberry",
+                        "hex": "#9B2242",
+                        "factory_reference": "CRN-01",
+                        "brand_reference": "7427C",
+                        "cmyk": [
+                          0,
+                          98,
+                          59,
+                          28
+                        ],
+                        "is_spot_colour": true
+                      }
+                    ],
+                    "asset": "https://cdn.unmade.com/customised_placements/E3DC59C3_chest-center.svg",
+                    "origin_roster_field_key": null,
+                    "rotation": 0,
                     "artwork": {
                       "id": "UX3BI5PP5FP3PNZ7NWKHEYNV",
                       "dimensions": {
                         "width": "279.40",
                         "height": "117.39",
-                        "units": "mm",
-                      }
+                        "units": "mm"
+                      },
+                      "manufacture_file": "https://factory.unmade.com/v2/orders/a882ac66-9374-4910-8c93-9ea45a470bd4/jobs/3db51d03-eae6-4bc0-9f04-e7c25121bd48/manufacture_files/2790368/"
                     }
+                  }
+                ],
+                "design_elements": [
+                  {
+                    "name": "body-print",
+                    "display_name": "Body Print",
+                    "applied_pattern": "camo-01",
+                    "colours_used": [
+                      {
+                        "display_name": "Black",
+                        "hex": "#000000",
+                        "factory_reference": "BLK-01"
+                      },
+                      {
+                        "display_name": "White",
+                        "hex": "#FFFFFF",
+                        "factory_reference": "WHT-01"
+                      }
+                    ]
                   }
                 ],
                 "materials": [
@@ -3399,11 +3441,14 @@ order.
                       "reference": "ABCPoly_099"
                     }
                   }
-                ] 
+                ],
+                "ecommerce_origin": "partner.embed",
+                "source_design_url": "https://partner.embed.unmade.com/v2/designs/4471f21d-659e-4b0f-b24d-7d839e857259/",
+                "order_item_design_url": "https://partner.embed.unmade.com/v2/designs/65338424-9438-4abf-ad97-d8445d36c7f6/"
               },
               // ...remaining jobs here
             ]
-          } 
+          }
 
 ## Retrieve Job [/factory.unmade.com/v2/orders/{order_id}/jobs/{job_id}]
 ## Retrieve Job[GET]
@@ -3425,6 +3470,19 @@ Jobs also have an additional state: `not_ready` which is used when a given job h
 When a job progresses from state `not_ready` to `new`, the `manufacturing_files_zip` URL will become available. This means that all manufacturing files are ready, and the URL can then be used to download all manufacturing files for a given job.
 
 The URLs provided by the `manufacturing_files_zip` and `ticket` fields do not require authentication, so can be safely stored and passed to any other systems that may be part of your order management workflow.
+
+### Job fields
+
+- `personalisation` has one entry per customised placement:
+  - `colours` lists the colour names used. `colours_used` gives more detail for each colour; `hex`, `cmyk`,
+    `factory_reference`, `brand_reference` and `is_spot_colour` are only included when known.
+  - `artwork.manufacture_file` is the URL of this placement's manufacturing file, or `null` if it has none. Like
+    `manufacturing_files_zip`, it does not require authentication.
+  - `rotation` is the rotation of the asset within the placement, in degrees.
+- `design_elements` has one entry per printed area, with the pattern applied and the colours used.
+- `source_design_url` is the design originally created in the Unmade Editor. `order_item_design_url` is the design
+  attached to this order item, which is the one being manufactured. Both can be retrieved from the
+  [Design API](#/group-design-api/resource-v2-designs-design_id-75c5c1cd) without authentication, and either can be `null`.
 
 + Parameters
     + order_id (string) - ID of the Order in the form of a uuid
@@ -3451,24 +3509,22 @@ The URLs provided by the `manufacturing_files_zip` and `ticket` fields do not re
             "quantity": 1,
             "arrive_by_date": "2024-08-19",
             "ex_factory_date": "2024-08-05",
+            "state": "new",
             "manufacturing_order": "https://factory.unmade.com/v2/orders/a882ac66-9374-4910-8c93-9ea45a470bd4/",
-            "manufacturing_files_zip": "https://factory.unmade.com/v2/jobs/e3dc59c3-d4ed-42bc-8d73-23dd0e5c4301/manufacturing_files_zip/",
-            "ticket": "https://factory.unmade.com/v22/jobs/e3dc59c3-d4ed-42bc-8d73-23dd0e5c4301/ticket_pdf/",
-            "ecommerce_metadata": {
-              "name": "Basketball Technical Tee",
-              "code": "TT5251XX"
-            },
-            "ecommerce_origin": "partner.embed",
-            "source_design_url": "https://partner.embed.unmade.com/v2/designs/4471f21d-659e-4b0f-b24d-7d839e857259/",
-            "order_item_design_url": https://partner.embed.unmade.com/v2/designs/65338424-9438-4abf-ad97-d8445d36c7f6/"
+            "manufacturing_files_zip": "https://factory.unmade.com/v2/orders/a882ac66-9374-4910-8c93-9ea45a470bd4/jobs/3db51d03-eae6-4bc0-9f04-e7c25121bd48/manufacture_files_zip/",
+            "ticket": "https://factory.unmade.com/v2/orders/a882ac66-9374-4910-8c93-9ea45a470bd4/jobs/3db51d03-eae6-4bc0-9f04-e7c25121bd48/ticket_pdf/",
             "shipping_information": {
               "hs_code": "XYZ.1234.QWERTY",
               "composition": "100% Cotton",
-              "description": "Sublimated technical tee short sleeves 2 buttons"
+              "description": "Sublimated technical tee short sleeves 2 buttons",
               "price": {
-                "value": 18.00,
+                "value": 18.0,
                 "currency": "USD"
               }
+            },
+            "ecommerce_metadata": {
+              "name": "Basketball Technical Tee",
+              "code": "TT5251XX"
             },
             "factory": {
               "name": "Factory A",
@@ -3479,44 +3535,92 @@ The URLs provided by the `manufacturing_files_zip` and `ticket` fields do not re
                 "name": "colourway-BKH",
                 "display_name": "Black Heather",
                 "type": "NB_colourway",
-                "reference": "BKH"
+                "reference": "BKH",
+                "quantity": 1
               }
             ],
             "partner_data": {
-              "internal_ref": "15572690633029"
+              "internal_ref": "15572690633029",
+              "UNMADE_SOURCE_DESIGN_ID": "4471f21d-659e-4b0f-b24d-7d839e857259",
+              "UNMADE_ORDER_ITEM_DESIGN_ID": "65338424-9438-4abf-ad97-d8445d36c7f6"
             },
             "previews": [
               {
-                "preview": "https://cdn.unmade.com/E3DC59C3_AB4030F7.png",
-                "name": "Front"
+                "name": "Front",
+                "preview": "https://cdn.unmade.com/E3DC59C3_AB4030F7.png"
               },
               {
-                "preview": "https://cdn.unmade.com/E3DC59C3_MQOCYBE6.png",
-                "name": "Left"
+                "name": "Left",
+                "preview": "https://cdn.unmade.com/E3DC59C3_MQOCYBE6.png"
               },
               {
-                "preview": "https://cdn.unmade.com/E3DC59C3_8NVBFEUD.png",
-                "name": "Back"
+                "name": "Back",
+                "preview": "https://cdn.unmade.com/E3DC59C3_8NVBFEUD.png"
               },
               {
-                "preview": "https://cdn.unmade.com/E3DC59C3_NFVDTF54.png",
-                "name": "Right"
+                "name": "Right",
+                "preview": "https://cdn.unmade.com/E3DC59C3_NFVDTF54.png"
               }
             ],
             "personalisation": [
               {
-                "placement_name": "chest-center",
-                "placement_display_name": "Front Chest",
+                "placement": {
+                  "name": "chest-center",
+                  "display_name": "Front Chest"
+                },
                 "option_name": "Custom Text",
-                "manufacturing_method": "Embroidery",
+                "manufacturing_method": "embroidery",
                 "text": "SMITH",
                 "font": "arial2023",
-                "rotation": "0",
-                "artwork_id": "UX3BI5PP5FP3PNZ7NWKHEYNV",
-                "artwork_width": "279.40",
-                "artwork_height": "117.39",
-                "units": "mm",
-                "origin_roster_field_key": null
+                "colours": [
+                  "Cranberry"
+                ],
+                "colours_used": [
+                  {
+                    "display_name": "Cranberry",
+                    "hex": "#9B2242",
+                    "factory_reference": "CRN-01",
+                    "brand_reference": "7427C",
+                    "cmyk": [
+                      0,
+                      98,
+                      59,
+                      28
+                    ],
+                    "is_spot_colour": true
+                  }
+                ],
+                "asset": "https://cdn.unmade.com/customised_placements/E3DC59C3_chest-center.svg",
+                "origin_roster_field_key": null,
+                "rotation": 0,
+                "artwork": {
+                  "id": "UX3BI5PP5FP3PNZ7NWKHEYNV",
+                  "dimensions": {
+                    "width": "279.40",
+                    "height": "117.39",
+                    "units": "mm"
+                  },
+                  "manufacture_file": "https://factory.unmade.com/v2/orders/a882ac66-9374-4910-8c93-9ea45a470bd4/jobs/3db51d03-eae6-4bc0-9f04-e7c25121bd48/manufacture_files/2790368/"
+                }
+              }
+            ],
+            "design_elements": [
+              {
+                "name": "body-print",
+                "display_name": "Body Print",
+                "applied_pattern": "camo-01",
+                "colours_used": [
+                  {
+                    "display_name": "Black",
+                    "hex": "#000000",
+                    "factory_reference": "BLK-01"
+                  },
+                  {
+                    "display_name": "White",
+                    "hex": "#FFFFFF",
+                    "factory_reference": "WHT-01"
+                  }
+                ]
               }
             ],
             "materials": [
@@ -3548,7 +3652,10 @@ The URLs provided by the `manufacturing_files_zip` and `ticket` fields do not re
                   "reference": "ABCPoly_099"
                 }
               }
-            ]
+            ],
+            "ecommerce_origin": "partner.embed",
+            "source_design_url": "https://partner.embed.unmade.com/v2/designs/4471f21d-659e-4b0f-b24d-7d839e857259/",
+            "order_item_design_url": "https://partner.embed.unmade.com/v2/designs/65338424-9438-4abf-ad97-d8445d36c7f6/"
           }
 
 ## Set Job In Production [/factory.unmade.com/v2/orders/{order_id}/jobs/{job_id}/set_in_production/]
