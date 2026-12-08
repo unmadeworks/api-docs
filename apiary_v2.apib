@@ -3473,13 +3473,15 @@ The URLs provided by the `manufacturing_files_zip` and `ticket` fields do not re
 
 ### Job fields
 
-- `personalisation` has one entry per customised placement:
+- `personalisation` has one entry per customised placement. It may be empty, depending on the product and the
+  customisation chosen:
   - `colours` lists the colour names used. `colours_used` gives more detail for each colour; `hex`, `cmyk`,
     `factory_reference`, `brand_reference` and `is_spot_colour` are only included when known.
   - `artwork.manufacture_file` is the URL of this placement's manufacturing file, or `null` if it has none. Like
     `manufacturing_files_zip`, it does not require authentication.
   - `rotation` is the rotation of the asset within the placement, in degrees.
-- `design_elements` has one entry per printed area, with the pattern applied and the colours used.
+- `design_elements` has one entry per printed area, with the pattern applied and the colours used. It may be empty,
+  depending on the product type.
 - `source_design_url` is the design originally created in the Unmade Editor. `order_item_design_url` is the design
   attached to this order item, which is the one being manufactured. Both can be retrieved from the
   [Design API](#/group-design-api/resource-v2-designs-design_id-75c5c1cd) without authentication, and either can be `null`.
