@@ -732,13 +732,13 @@ of the model viewer when it loads.
 
 ### Clear Placements [/v2/designs/{design_id}/clear_placements/]
 
-Creates a new design based on the given design with all non-optional placements removed. Useful when you want to
+Creates a new design based on the given design with all optional placements removed. Useful when you want to
 offer the user a way to reset their design choices and start fresh, for example to remove customisation before
-adding the product to a basket in a default state.
+adding the product to a basket in a default state. Placements that the product requires are kept.
 
 Returns a new design ID — the original design is not modified.
 
-Returns 400 if the design has no non-optional placements to clear.
+Returns 400 if the design has no optional placements to clear.
 
 ### Clear Placements [POST]
 
@@ -764,7 +764,7 @@ Returns 400 if the design has no non-optional placements to clear.
     + Body
 
             {
-                "error": "Design has no non-optional placements"
+                "error": "Design has no optional placements"
             }
 
 ### Clear User Uploaded Placements [/v2/designs/{design_id}/clear_user_uploaded_placements/]
